@@ -13,7 +13,7 @@
 \definecolor{tablehead}{RGB}{217,226,243}
 \newcommand{\headA}{\hline\rowcolor{tablehead}
   \textbf{Ref.} & \textbf{Year} & \textbf{Research Objective} &
-  \textbf{Performance Metrics} &
+  \textbf{Proposed Solution} &
   \textbf{Proposed Method (Hardware / Software)} &
   \textbf{Supported Wireless Technologies} \\ \hline}
 \newcommand{\headB}{\hline\rowcolor{tablehead}
@@ -33,39 +33,39 @@
 \headA
 \endhead
 \cite{suarez2026} & 2026 & High cost of sub-6 GHz spectrum analyzers for 5G/6G
-  & Portable low-cost analyzer ($\approx$ USD 246) close to commercial readings
+  & Low-cost portable SDR-based spectrum analyzer
   & Type: Hardware + Software\newline Used: HackRF One, Raspberry Pi 4B+, GNU Radio, AI voice assistant
   & FM, TV, Wi-Fi, 3G, OFDM (5G-like) \\ \hline
 \cite{sorecau2025} & 2025 & Missed short signals in wideband SDR spectrum monitoring
-  & Sweep + real-time monitoring; detects frequency-hopping signals
+  & Overlapping frequency sweep followed by real-time monitoring of active regions
   & Type: Hardware + Software\newline Used: USRP N210, GNU Radio, Python, FFT sweep
   & Frequency-hopping radio (VHF) \\ \hline
 \cite{tsap2025} & 2025 & Slow LTE carrier search in SDR-based signal analysis
-  & ML panoramic scan reduces carriers to check by 2.29$\times$
+  & ML-based panoramic scanning to locate LTE carriers before analysis
   & Type: Hardware + Software\newline Used: SDR boards, CNN segmentation
   & LTE \\ \hline
 \cite{elmorsy2025} & 2025 & Low 5G/LTE spectrum sensing accuracy in noisy environments
-  & Tuned DL models reach up to 98.2\% accuracy
+  & Hyperparameter-tuned DL models applied to spectrograms
   & Type: Software (simulated + captured data)\newline Used: MATLAB 5G/LTE Toolbox, STFT, DenseNet121, InceptionV3
   & LTE, 5G NR \\ \hline
 \cite{uvaydov2024} & 2024 & Classifying and locating multiple signals in wideband spectrum
-  & I/Q segmentation with 96.70\% mean IoU in real time
+  & Semantic segmentation directly on I/Q samples, trained on stitched real recordings
   & Type: Hardware + Software\newline Used: USRP X310/N320, U-Net-based segmentation
   & Wi-Fi, LTE, BLE, LoRa, ZigBee \\ \hline
 \cite{kim2023} & 2023 & Limited signal information from conventional spectrum sensing
-  & One multitask model for four tasks ($\geq$ 94\% at $-4$~dB)
+  & One multitask model for signal, channel, modulation and power
   & Type: Simulation (software only)\newline Used: MATLAB (data), DSINet multitask DNN
   & LTE-U, NR-U, Wi-Fi; Wi-Fi, Bluetooth, ZigBee \\ \hline
 \cite{gallucci2026} & 2026 & Classifying weak SmartBAN signals in the overcrowded ISM band
-  & First open-source SmartBAN recognition framework ($>$ 90\% synthetic)
+  & Open-source spectrogram segmentation framework for SmartBAN recognition
   & Type: Hardware + Software (+ simulation)\newline Used: ADALM-Pluto SDR, ResNet + U-Net segmentation
   & SmartBAN, Wi-Fi, Bluetooth, ZigBee \\ \hline
 \cite{cheraghinia2025} & 2025 & Poor generalization of wireless technology recognition and localization models
-  & One reusable model: 99.47\% (8 classes); adapts to unseen LTE
+  & Pre-trained foundation model fine-tuned with little labeled data
   & Type: Software (real measured data)\newline Used: Transformer foundation model
   & LTE, Wi-Fi, 5G NR, DVB-T, LoRa, Sigfox, ZigBee, IEEE 802.11ah, UWB \\ \hline
 \cite{kim2024} & 2024 & Modulation classification of practical OFDM signals for spectrum sensing
-  & OFDM modulation classification without prior protocol information ($\geq$ 97\% OTA)
+  & CAF-based OFDM parameter estimation followed by CNN classification, without prior protocol information
   & Type: Hardware + Software (+ simulation)\newline Used: USRP N310, MATLAB, CAF, CNN
   & Wi-Fi 6, 5G NR (FR1 downlink) \\ \hline
 \end{longtable}
