@@ -3,9 +3,8 @@
 \chapter*{Abstract}
 \addcontentsline{toc}{chapter}{Abstract}
 
-Write the abstract here. It should summarise all the work done in the
-project in one page: the problem, the proposed solution, the methods and
-tools used, and the main results and conclusions.
+Existing wireless sensing devices are usually specialized in detecting one type of signal. Devices that can detect several types are often expensive, so finding an affordable device that can both detect a wide range of wireless signals and identify their type remains a challenge. In this project, we build a low-cost sensing system that combines several hardware platforms in one framework. An ESP32-C5 board periodically scans for Wi-Fi signals in the 2.4 and 5~GHz bands and for Bluetooth Low Energy (BLE) signals. An ADALM-PLUTO software-defined radio (SDR) scans cellular bands, starting with GSM and LTE and extending toward 3G and 5G NR depending on the operating bands and available software, along with other RF activity within its tuning range. A Raspberry Pi~4 acts as the central management unit. It schedules periodic scans across different frequency bands, coordinates the work of all devices, collects their data, and forwards it to a laptop, where signal processing and classification are performed. Before classification, the system handles two different types of data: the scan results reported by the ESP32-C5 and the raw signal samples captured by the SDR. These are analyzed to extract their characteristics and features for use in later stages. Since receiving RF energy does not by itself reveal which protocol produced it, detection and classification are treated as separate tasks, and signals that cannot be identified are kept as unknown RF detections instead of being discarded. All results are then combined into a unified view of the wireless activity in the scanned location.
+% TODO: add classification method and results after supervisor feedback
 
 \vspace{1em}
-\noindent\textbf{\textit{Index Terms}}---add some index terms, separated by commas.
+\noindent\textbf{\textit{Index Terms}}---Wireless signal detection, signal classification, spectrum sensing, software-defined radio (SDR), ADALM-PLUTO, ESP32-C5, Raspberry Pi, Wi-Fi, Bluetooth Low Energy, cellular networks.
