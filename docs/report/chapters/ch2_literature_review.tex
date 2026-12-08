@@ -29,207 +29,125 @@ Zhang et al.~\cite{zhang2025}, and through direct searches in academic databases
 \subsection{SDR-Based Spectrum Monitoring and Scanning}
 
 \subsubsection*{AI-Driven Sub-6 GHz SDR-Based and Low-Cost Spectrum Analyzer for 5G and 6G Networks~\cite{suarez2026}}
-Commercial spectrum analyzers are expensive, which limits their use in education
-and field measurements. This paper presents a low-cost portable spectrum analyzer
-that combines HackRF One, Raspberry Pi 4B+, and GNU Radio, operating from 1~MHz to
-6~GHz with real-time visualization and an AI-based voice assistant. The prototype
-cost about \$246, and its center frequency and bandwidth measurements of FM, TV,
-Wi-Fi, 3G, and OFDM signals were close to those of a commercial analyzer. However,
-its 8-bit ADC limits the dynamic range and the detection of weak signals, its power
-readings are not calibrated, and its AI module only supports voice control without
-signal classification. This paper is relevant to our project because it uses a
-similar SDR and Raspberry Pi architecture, shows the processing limits of the
-Raspberry Pi, and leaves signal classification as future work, which our system
-addresses.
+Commercial spectrum analyzers are expensive, which limits their use in education and
+field measurements. Suárez et al.~\cite{suarez2026} present a low-cost portable
+spectrum analyzer that combines HackRF One, Raspberry Pi 4B+, and GNU Radio, operating
+from 1~MHz to 6~GHz at a cost of about \$246. Its center frequency and bandwidth
+measurements of FM, TV, Wi-Fi, 3G, and OFDM signals were close to those of a
+commercial analyzer.
 \papersource{found through a direct search in academic databases.}{10.3390/electronics15091944}
 
 \subsubsection*{Enhanced RF Spectrum Monitoring with SDR-Based Frequency-Sweep Methods~\cite{sorecau2025}}
-The paper addresses the challenge of monitoring wide RF frequency ranges using an
-affordable Software-Defined Radio (SDR) platform while minimizing the risk of
-missing short or rapidly changing signals. The proposed system uses a USRP N210 with
-a WBX daughterboard, GNU Radio, and Python to process IQ samples using FFT and signal
-averaging. It combines a 125~MHz frequency sweep with 25\% overlap to detect active
-frequency regions, followed by real-time monitoring over a 25~MHz span using a
-16,384-point FFT. Experimental results demonstrate effective frequency detection and
-monitoring of frequency-hopping signals. However, the system faces limitations such
-as amplitude deviations, longer sweep times, and the possibility of missing short
-transmissions, and it does not classify the signals it detects. This paper is
-relevant to our project because its sweep-then-focus approach can guide how the
-PlutoSDR scans wide frequency ranges: a fast overlapping sweep to find active
-regions, followed by closer analysis of those regions.
+Șorecău et al.~\cite{sorecau2025} address the challenge of monitoring wide RF
+frequency ranges using an affordable SDR platform while minimizing the risk of missing
+short or rapidly changing signals. The proposed system uses a USRP N210 and GNU Radio,
+combining a 125~MHz frequency sweep with 25\% overlap to detect active frequency
+regions, followed by real-time monitoring over a 25~MHz span. Experimental results
+demonstrate effective frequency detection and monitoring of frequency-hopping signals.
 \papersource{found through a direct search in academic databases.}{10.1109/EMCEurope61644.2025.11176413}
 
 \subsubsection*{LTE SDR-based Signal Analyzer with Panoramic Scanning Module Based on Machine Learning~\cite{tsap2025}}
 Scanning LTE signals over a wide frequency range is slow when the carrier frequencies
-of the base stations are not known in advance. The paper adds a panoramic scanning
-module to an SDR-based LTE analyzer. A 50-layer residual CNN classifies each pixel of
-the spectrograms of the scanned range as LTE or noise, and the carrier frequencies
-are then estimated from the resulting label map using Otsu thresholding, before the
-analyzer examines the signals at these frequencies. The trained CNN reached 98.8\%
-accuracy for LTE and 97.3\% for noise, with an IoU of 96.3\%, and the scanning module
-showed a false positive rate of 1.95\%. For a 100~MHz range, it reduced the number of
-carrier frequencies the analyzer must check by about 2.29 times. However, the CNN was
-trained on synthetic LTE signals, it only separates LTE from noise, and its accuracy
-drops at higher frequencies, which shifts the estimated carrier frequency. This paper
-is relevant to our project because we can use panoramic scanning as a reference for
-LTE signal detection using PlutoSDR, and its CNN could support our LTE detection by
-distinguishing LTE signals from noise in spectrograms.
+of the base stations are not known in advance. Tsap and Fokin~\cite{tsap2025} add a
+panoramic scanning module to an SDR-based LTE analyzer, where a CNN classifies each
+pixel of the spectrograms as LTE or noise and the carrier frequencies are estimated
+from the resulting label map. The CNN reached 98.8\% accuracy for LTE and 97.3\% for
+noise, and for a 100~MHz range it reduced the number of carrier frequencies the
+analyzer must check by about 2.29 times.
 \papersource{found through a direct search in academic databases.}{10.1109/EExPolytech66949.2025.11252343}
 
 % ---------------------------------------------------------------------
 \subsection{AI-Based Spectrum Sensing and Signal Segmentation}
 
 \subsubsection*{Enhanced Spectrum Sensing for 5G and LTE Signals Using Advanced Deep Learning Models and Hyperparameter Tuning~\cite{elmorsy2025}}
-The paper addresses the problem of noisy and changing wireless environments that
-affect spectrum sensing accuracy for 5G and LTE signals, where traditional sensing
-methods face difficulties in detecting signals accurately. The researchers converted
-raw wireless signals, both synthetic and captured, into spectrogram images using
-STFT, and used Deep Learning (DL) models, including DenseNet121 and InceptionV3, to
-label each pixel of the spectrogram as LTE, 5G NR, or noise. They also applied
-hyperparameter tuning to improve the models' performance. The results showed that
-hyperparameter tuning improved the accuracy of both models. DenseNet121 achieved
-97.3\% accuracy compared to 93.0\% before tuning, while InceptionV3 achieved 98.2\%
-compared to 95.0\%. However, one limitation is that low-SNR signals can reduce sensing
-accuracy, and the researchers excluded about 60\% of the captured frames because they
-contained little or repeated information. Also, DL models require high computational
-resources, which may make real-time implementation difficult. This paper is relevant
-to our project because it provides an approach for converting captured signals into
-spectrogram images using STFT. We can investigate using DL models to distinguish
-different cellular signal patterns, and we can also apply hyperparameter tuning to
-improve our model's accuracy.
+Elmorsy et al.~\cite{elmorsy2025} address the problem of noisy and changing wireless
+environments that affect spectrum sensing accuracy for 5G and LTE signals. The
+researchers converted raw wireless signals, both synthetic and captured, into
+spectrogram images using STFT, and used DenseNet121 and InceptionV3 to label each
+pixel as LTE, 5G NR, or noise, applying hyperparameter tuning to improve performance.
+DenseNet121 achieved 97.3\% accuracy compared to 93.0\% before tuning, while
+InceptionV3 achieved 98.2\% compared to 95.0\%.
 \papersource{selected from the survey by Falco et al.~\cite{falco2026}, where it is cited as reference [36].}{10.1038/s41598-025-07837-2}
 
 \subsubsection*{Stitching the Spectrum: Semantic Spectrum Segmentation with Wideband Signal Stitching~\cite{uvaydov2024}}
-Several wireless signals often share the same frequency band, and most existing
-methods must first turn the signals into spectrogram images before detecting them.
-This paper proposes semantic spectrum segmentation, which works directly on I/Q
-samples to identify each signal's technology and show when it appeared and which
-frequencies it occupied. To build a large training set, the authors ``stitched''
-together a small bank of real over-the-air recordings, collected over three days with
-USRP radios, into wideband examples that contain several signals in the same band.
-Across Wi-Fi, LTE, BLE, LoRa, and ZigBee, the model achieved a mean Intersection over
-Union (IoU) of 96.70\%, compared with 93.44\% for a standard U-Net, and was about 7\%
-better on the harder Wi-Fi and LTE signals. This metric measures how closely the
-predicted signal regions match the labeled regions. The authors reported an inference
-time of 2.6~ms for 100~MHz of spectrum on a GPU, and they made the code and dataset
-publicly available. However, the authors note that building accurate ground truth for
-real-world signals is difficult, and the reported speed was measured on a GPU. This
-paper is relevant to our project because we could collect I/Q samples with the
-PlutoSDR and use the laptop to detect and classify the signals. One experiment would
-be to see whether the method can distinguish Wi-Fi from BLE when both are active in
-the 2.4~GHz band. We could also combine individual recordings from our setup to create
-labeled training examples.
+Several wireless signals often share the same frequency band. Uvaydov et
+al.~\cite{uvaydov2024} propose semantic spectrum segmentation, which works directly on
+I/Q samples to identify each signal's technology and show when it appeared and which
+frequencies it occupied, and they built a large training set by ``stitching'' together
+a small bank of real recordings. Across Wi-Fi, LTE, BLE, LoRa, and ZigBee, the model
+achieved a mean IoU of 96.70\%, compared with 93.44\% for a standard U-Net, with an
+inference time of 2.6~ms on a GPU.
 \papersource{found through a direct search in academic databases.}{10.1109/INFOCOM52122.2024.10621332}
 
 \subsubsection*{Multitask Learning-Based Deep Signal Identification for Advanced Spectrum Sensing~\cite{kim2023}}
 Most signal identification methods only classify the signal or its modulation, which
-gives limited information about how the spectrum is used. The researchers proposed
-DSINet, a multitask deep learning model that takes raw I/Q samples and performs signal
-classification, channel classification, modulation classification, and signal power
-estimation in one network, covering technologies such as Wi-Fi, LTE, 5G NR, Bluetooth,
-and ZigBee. At an SNR of $-4$~dB, the best model reached 98\% signal classification
-accuracy, 99\% channel classification accuracy, 94\% modulation classification
-accuracy, and an $R^2$ of 0.96 for power estimation. However, the model was trained and
-tested only on simulated signals generated in MATLAB, one of the test scenarios assumes
-that only one signal is present at a time, and the multitask model is about twice the
-size of a single-task model. This paper is relevant to our project because we aim not
-only to identify wireless technologies but also to analyze operating channels, signal
-strength, and spectral characteristics from PlutoSDR measurements.
+gives limited information about how the spectrum is used. H.~Kim et al.~\cite{kim2023}
+proposed DSINet, a multitask deep learning model that takes raw I/Q samples and
+performs signal classification, channel classification, modulation classification, and
+signal power estimation in one network. At an SNR of $-4$~dB, the best model reached
+98\% signal classification accuracy, 99\% channel classification accuracy, 94\%
+modulation classification accuracy, and an $R^2$ of 0.96 for power estimation.
 \papersource{found through forward snowballing from the survey by Zhang et al.~\cite{zhang2025}; this paper cites Kulin et al., a study reviewed in the survey.}{10.3390/s23249806}
 
 % ---------------------------------------------------------------------
 \subsection{Wireless Technology Recognition and Efficient Classification}
 
 \subsubsection*{DeepSpectrum: A Deep-Learning-Based Spectrum Identification for Wireless Signals~\cite{su2023}}
-The paper addresses the difficulty of identifying different wireless technologies
-operating simultaneously in the crowded 2.4~GHz frequency band. The researchers
-developed DeepSpectrum, a CNN-based system that identifies wireless signal types and
-estimates their operating channels, supporting Wi-Fi, ZigBee, LoRa, and Bluetooth. The
-reported results showed average identification accuracy exceeding 99\% at a
-signal-to-interference ratio (SIR) of 0~dB, with an average center frequency estimation
-error of 21~kHz. However, the study focuses on selected technologies in the 2.4~GHz band
-and does not establish equivalent performance for LTE or 5G. This paper is relevant to
-our project because it provides an approach for identifying multiple wireless
-technologies and estimating their frequencies from RF measurements.
+Su et al.~\cite{su2023} address the difficulty of identifying different wireless
+technologies operating simultaneously in the crowded 2.4~GHz band. They developed
+DeepSpectrum, a CNN-based system that identifies Wi-Fi, ZigBee, LoRa, and Bluetooth
+signals and estimates their operating channels, with average identification accuracy
+exceeding 99\% at an SIR of 0~dB and an average center frequency estimation error of
+21~kHz.
 \papersource{found through forward snowballing from the survey by Zhang et al.~\cite{zhang2025}.}{10.1109/MSN60784.2023.00094}
 
 \subsubsection*{RF Intelligence for Health: Classification of SmartBAN Signals in Overcrowded ISM Band~\cite{gallucci2026}}
 The 2.4~GHz ISM band is overcrowded with strong signals, which makes identifying weak,
-low-power signals from medical sensors challenging due to interference from other
-wireless technologies. The paper proposes an open-source framework for automatic
-recognition of SmartBAN signals in Body Area Networks. It combines synthetic datasets
-with real RF signals captured using ADALM-Pluto SDRs, then uses deep convolutional
-neural networks based on ResNet encoders and U-Net decoders with attention mechanisms
-for classification. The framework achieved over 90\% accuracy on synthetic datasets.
-However, on real SDR-captured signals its performance was consistent but more moderate,
-and no accuracy figure is given for the real captures. This approach is relevant to our
-project because it uses the same SDR as our system (PlutoSDR) and shows how SDRs and
-deep learning can be used for RF signal classification, especially in crowded frequency
-bands with overlapping signals.
+low-power signals from medical sensors challenging. Gallucci et
+al.~\cite{gallucci2026} propose an open-source framework for SmartBAN signal
+recognition that combines synthetic datasets with real signals captured using
+ADALM-Pluto SDRs, and uses ResNet encoders and U-Net decoders with attention
+mechanisms for classification. The framework achieved over 90\% accuracy on synthetic
+datasets, while its performance on real SDR-captured signals was consistent but more
+moderate.
 \papersource{found through a direct search in academic databases.}{10.1109/ICC59461.2026.11587056}
 
 \subsubsection*{Low-Complexity Wireless Technique Classification With Multifeature Fusion Broad Learning Network~\cite{peng2024}}
-Deep learning models can classify wireless technologies accurately, but they need heavy
-computation, which is a problem for IoT devices. This paper proposes a Multifeature
-Fusion Broad Learning Network (MFBLN), which feeds several signal features, including
-RSSI, FFT, and spectrogram features, into a multibranch broad learning module and then
-fuses them. On datasets from the intelligent transportation system band, the model
-reached slightly higher accuracy than the compared methods while reducing computational
-operations by 81.93\% and training time by 72.53\%. However, the evaluation was limited
-to datasets from this band, and the accuracy gain was small, so the main benefit is
-efficiency rather than accuracy. This paper is relevant to our project because a
-lightweight classifier like MFBLN needs less computing power, which matters if part of
-the processing is moved closer to the sensing devices.
+Deep learning models can classify wireless technologies accurately, but they need
+heavy computation. Peng et al.~\cite{peng2024} propose a Multifeature Fusion Broad
+Learning Network (MFBLN) that combines RSSI, FFT, and spectrogram features, reaching
+slightly higher accuracy than the compared methods while reducing computational
+operations by 81.93\% and training time by 72.53\%.
 \papersource{found through a direct search in academic databases.}{10.1109/JIOT.2024.3413670}
 
 \subsubsection*{Enhanced Wireless Technology Recognition Method Using Energy-Efficient Spiking Neural Networks~\cite{hu2024}}
 Deep neural networks used for wireless technology recognition consume a lot of energy.
-This paper proposes a recognition method based on Spiking Neural Networks (SNNs), which
-aim to keep classification accuracy while using much less energy. The model recognizes
-ITS-G5, C-V2X PC5, Wi-Fi, LTE, and 5G NR signals and noise, and was evaluated on one
-open-source, large-scale real-world dataset collected in the 5.9~GHz band, achieving
-92.4\% recognition accuracy at high signal-to-noise ratios (SNR). However, its
-competitive results are reported mainly at high SNR, so its performance on weak signals
-is less clear. This paper is relevant to our project because it covers Wi-Fi, LTE, and
-5G NR, which are among our target technologies, and shows an energy-efficient option for
-signal classification.
+Hu et al.~\cite{hu2024} propose a recognition method based on Spiking Neural Networks
+(SNNs) for ITS-G5, C-V2X PC5, Wi-Fi, LTE, and 5G NR signals, achieving 92.4\%
+recognition accuracy at high SNR on one open-source real-world dataset.
 \papersource{found through a direct search in academic databases.}{10.1109/NGDN61651.2024.10744149}
 
 \subsubsection*{A Foundation Model for Wireless Technology Recognition and Localization Tasks~\cite{cheraghinia2025}}
-The paper addresses the problem that traditional wireless technology recognition models
-have difficulty classifying signals captured with different devices, sampling rates, and
-environments, and may not work well with new wireless technologies. The researchers
-proposed a Transformer-based foundation model that uses raw IQ and CIR samples without
-converting them into spectrogram images. They used patching to reduce computational
-complexity, self-supervised pre-training to learn signal patterns from unlabeled data,
-and fine-tuning with a small labeled dataset to adapt the model to new technologies and
-localization tasks, such as LOS/NLOS detection and ranging error correction. The model
-achieved 99.47\% accuracy on eight wireless technologies with supervised training, and
-93.42\% with self-supervised pre-training after fine-tuning to include LTE as a
-previously unseen technology. However, the researchers did not test the model in a live
-communication system, and its performance under different real-world conditions still
-needs further evaluation. This paper is relevant to our project because we can
-investigate using raw IQ samples captured by PlutoSDR for wireless technology
-classification, and use self-supervised learning and fine-tuning to reduce the need for
-large labeled datasets.
+Traditional wireless technology recognition models have difficulty classifying signals
+captured with different devices, sampling rates, and environments, and may not work
+well with new technologies. Cheraghinia et al.~\cite{cheraghinia2025} proposed a
+Transformer-based foundation model that uses raw IQ and CIR samples, with
+self-supervised pre-training on unlabeled data and fine-tuning with a small labeled
+dataset. The model achieved 99.47\% accuracy on eight wireless technologies with
+supervised training, and 93.42\% with self-supervised pre-training after fine-tuning
+to include LTE as a previously unseen technology.
 \papersource{found through forward snowballing from the survey by Falco et al.~\cite{falco2026}; it was found by following newer work that cites Kulin et al., a study reviewed in the survey.}{10.1109/OJCOMS.2025.3636436}
 
 % ---------------------------------------------------------------------
 \subsection{Modulation Classification and OFDM Signal Analysis}
 
 \subsubsection*{Deep Learning-Based Modulation Classification of Practical OFDM Signals for Spectrum Sensing~\cite{kim2024}}
-The paper addresses the difficulty of applying modulation classification models designed
-for single-carrier signals to modern OFDM signals, such as those used in Wi-Fi 6 and 5G,
-especially without prior transmission information. The researchers used the cyclic
-autocorrelation function (CAF) to estimate OFDM parameters, including symbol duration and
-Cyclic Prefix (CP) length, then extracted features and converted them into 2D histograms
-of phase and amplitude as input to a CNN for modulation classification. The approach
-achieved at least 97\% accuracy on real-world over-the-air (OTA) data when the SNR was
-above the level required for data transmission. However, classification becomes more
-difficult at low SNR, and the method assumes that signals are already accurately
-detected. This paper is relevant to our project because we can investigate using CAF and
-OFDM feature extraction to analyze IQ samples captured by PlutoSDR. The paper covers
-Wi-Fi 6 and 5G NR signals, so applying it to LTE would need testing.
+B.~Kim et al.~\cite{kim2024} address the difficulty of applying modulation
+classification models designed for single-carrier signals to modern OFDM signals, such
+as those used in Wi-Fi 6 and 5G. They used the cyclic autocorrelation function (CAF)
+to estimate OFDM parameters, then converted extracted features into 2D histograms of
+phase and amplitude as input to a CNN, achieving at least 97\% accuracy on real
+over-the-air data when the SNR was above the level required for data transmission.
 \papersource{selected from the survey by Falco et al.~\cite{falco2026}, where it is cited as reference [94].}{10.1109/INFOCOM52122.2024.10621421}
 
 % ---------------------------------------------------------------------
