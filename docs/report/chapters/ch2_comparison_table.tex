@@ -1,0 +1,137 @@
+% ============ TABLE 2.1 - COMPARISON OF RELATED WORK =================
+% Landscape, two parts (A and B). Included from ch2_literature_review.tex.
+\begin{landscape}
+\begingroup
+\singlespacing
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\setlength{\LTleft}{0pt plus 1fill}
+\setlength{\LTright}{0pt plus 1fill}
+\renewcommand{\arraystretch}{1.15}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}m{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}m{#1}}
+\definecolor{tablehead}{RGB}{217,226,243}
+\newcommand{\headA}{\hline\rowcolor{tablehead}
+  \textbf{Ref.} & \textbf{Year} & \textbf{Research Objective} &
+  \textbf{Performance Metrics} &
+  \textbf{Proposed Method (Hardware / Software)} &
+  \textbf{Supported Wireless Technologies} \\ \hline}
+\newcommand{\headB}{\hline\rowcolor{tablehead}
+  \textbf{Ref.} & \textbf{Dataset} & \textbf{Frequency Range} &
+  \textbf{Real-Time (Y/N/NR)} & \textbf{Limitations} &
+  \textbf{Relevant to Our Project (Y/N)} \\ \hline}
+
+% ----------------------------- Part A --------------------------------
+\begin{longtable}{|C{0.9cm}|C{1.0cm}|L{4.8cm}|L{5.1cm}|L{5.4cm}|L{4.9cm}|}
+\caption{Comparison of related wireless sensing and recognition research.}
+\label{tab:comparison}\\
+\multicolumn{6}{@{}l}{\normalsize\textbf{Part A -- Problem, solution and method}}\\[3pt]
+\headA
+\endfirsthead
+\caption[]{Comparison of related wireless sensing and recognition research (continued).}\\
+\multicolumn{6}{@{}l}{\normalsize\textbf{Part A -- Problem, solution and method}}\\[3pt]
+\headA
+\endhead
+\cite{suarez2026} & 2026 & High cost of sub-6 GHz spectrum analyzers for 5G/6G
+  & Portable low-cost analyzer ($\approx$ USD 246) close to commercial readings
+  & Type: Hardware + Software\newline Used: HackRF One, Raspberry Pi 4B+, GNU Radio, AI voice assistant
+  & FM, TV, Wi-Fi, 3G, OFDM (5G-like) \\ \hline
+\cite{sorecau2025} & 2025 & Missed short signals in wideband SDR spectrum monitoring
+  & Sweep + real-time monitoring; detects frequency-hopping signals
+  & Type: Hardware + Software\newline Used: USRP N210, GNU Radio, Python, FFT sweep
+  & Frequency-hopping radio (VHF) \\ \hline
+\cite{tsap2025} & 2025 & Slow LTE carrier search in SDR-based signal analysis
+  & ML panoramic scan reduces carriers to check by 2.29$\times$
+  & Type: Hardware + Software\newline Used: SDR boards, CNN segmentation
+  & LTE \\ \hline
+\cite{elmorsy2025} & 2025 & Low 5G/LTE spectrum sensing accuracy in noisy environments
+  & Tuned DL models reach up to 98.2\% accuracy
+  & Type: Software (simulated + captured data)\newline Used: MATLAB 5G/LTE Toolbox, STFT, DenseNet121, InceptionV3
+  & LTE, 5G NR \\ \hline
+\cite{uvaydov2024} & 2024 & Classifying and locating multiple signals in wideband spectrum
+  & I/Q segmentation with 96.70\% mean IoU in real time
+  & Type: Hardware + Software\newline Used: USRP X310/N320, U-Net-based segmentation
+  & Wi-Fi, LTE, BLE, LoRa, ZigBee \\ \hline
+\cite{kim2023} & 2023 & Limited signal information from conventional spectrum sensing
+  & One multitask model for four tasks ($\geq$ 94\% at $-4$~dB)
+  & Type: Simulation (software only)\newline Used: MATLAB (data), DSINet multitask DNN
+  & LTE-U, NR-U, Wi-Fi; Wi-Fi, Bluetooth, ZigBee \\ \hline
+\cite{su2023} & 2023 & Identifying coexisting wireless signals in the 2.4 GHz band
+  & Identifies four technologies with $>$ 99\% accuracy at 0~dB SIR
+  & Type: Software (hardware NR)\newline Used: CNN (DeepSpectrum)
+  & Wi-Fi, ZigBee, LoRa, Bluetooth \\ \hline
+\cite{gallucci2026} & 2026 & Classifying weak SmartBAN signals in the overcrowded ISM band
+  & First open-source SmartBAN recognition framework ($>$ 90\% synthetic)
+  & Type: Hardware + Software (+ simulation)\newline Used: ADALM-Pluto SDR, ResNet + U-Net segmentation
+  & SmartBAN, Wi-Fi, Bluetooth, ZigBee \\ \hline
+\cite{peng2024} & 2024 & High complexity of wireless technique classification
+  & 81.93\% fewer FLOPs with slightly higher accuracy
+  & Type: Software (dataset-based)\newline Used: MATLAB, TensorFlow, broad learning network (MFBLN)
+  & C-V2X PC5, ITS-G5, 5G NR, Wi-Fi, LTE, noise \\ \hline
+\cite{hu2024} & 2024 & High energy use in wireless technology recognition
+  & Energy-efficient SNN (SpikeCNN), 92.4\% at high SNR
+  & Type: Software (dataset-based)\newline Used: SNN with LIF neurons, PyTorch, MATLAB
+  & ITS-G5, C-V2X PC5, Wi-Fi, LTE, 5G NR, noise \\ \hline
+\cite{cheraghinia2025} & 2025 & Poor generalization of wireless technology recognition and localization models
+  & One reusable model: 99.47\% (8 classes); adapts to unseen LTE
+  & Type: Software (real measured data)\newline Used: Transformer foundation model
+  & LTE, Wi-Fi, 5G NR, DVB-T, LoRa, Sigfox, ZigBee, IEEE 802.11ah, UWB \\ \hline
+\cite{kim2024} & 2024 & Modulation classification of practical OFDM signals for spectrum sensing
+  & OFDM modulation classification without prior protocol information ($\geq$ 97\% OTA)
+  & Type: Hardware + Software (+ simulation)\newline Used: USRP N310, MATLAB, CAF, CNN
+  & Wi-Fi 6, 5G NR (FR1 downlink) \\ \hline
+\end{longtable}
+
+% ----------------------------- Part B --------------------------------
+% longtable* keeps the same table number (2.1) as Part A.
+\clearpage
+\begin{longtable*}{|C{0.9cm}|L{7.0cm}|L{3.9cm}|C{1.9cm}|L{6.0cm}|C{2.4cm}|}
+\multicolumn{6}{c}{\fontsize{11}{13}\selectfont\textbf{Table~\ref*{tab:comparison}:}
+  Comparison of related wireless sensing and recognition research (continued).}\\[6pt]
+\multicolumn{6}{@{}l}{\normalsize\textbf{Part B -- Data, frequency, limitations and relevance}}\\[3pt]
+\headB
+\endhead
+\cite{suarez2026} & Type: real measurements (no training data)\newline Size: NR\newline Access: NR\newline Split: NR
+  & 1 MHz--6 GHz & Y
+  & 8-bit ADC; uncalibrated amplitude; no signal classification & Y \\ \hline
+\cite{sorecau2025} & Type: real measurements (no training data)\newline Size: NR\newline Access: NR\newline Split: NR
+  & 50 MHz--2.2 GHz & Y
+  & Amplitude deviation; long sweep times; may miss short signals & Y \\ \hline
+\cite{tsap2025} & Type: synthetic (training) + real SDR records (test)\newline Size: NR\newline Access: NR\newline Split: NR
+  & NR & NR
+  & Synthetic training; LTE / Noise only & Y \\ \hline
+\cite{elmorsy2025} & Type: synthetic + captured\newline Size: 9,000 frames\newline Access: public\newline Split: 80/10/10
+  & 2320--2380 MHz & Y
+  & Low-SNR sensitivity; high computational cost may limit real-time use & Y \\ \hline
+\cite{uvaydov2024} & Type: real OTA (stitched)\newline Size: 17 GB\newline Access: public\newline Split: lab data (train) / 3 locations (test)
+  & 900 MHz, 2.4 GHz, 2.6 GHz bands (25 MHz observed) & Y
+  & Hard real-world ground truth; simple noise estimation & Y \\ \hline
+\cite{kim2023} & Type: simulated\newline Size: $\approx$ 6.3--6.9 M samples\newline Access: NR\newline Split: 80/10/10
+  & Sub-6 GHz; 2.4 GHz & NR
+  & Simulated data only & N \\ \hline
+\cite{su2023} & Type: NR\newline Size: NR\newline Access: NR\newline Split: NR
+  & 2.4 GHz & NR
+  & Only 2.4 GHz technologies & N \\ \hline
+\cite{gallucci2026} & Type: synthetic + real\newline Size: 25,000 spectrograms\newline Access: public\newline Split: 70/20/10
+  & 2.4--2.48 GHz & NR
+  & More moderate accuracy on real captures & Y \\ \hline
+\cite{peng2024} & Type: open-source ITS-band set (Girmay et al.; same set as \cite{hu2024}), collected noise included\newline Size: NR\newline Access: public\newline Split: 70/30 (20\% of train for validation)
+  & 5.9 GHz & N
+  & Depends on feature extraction; weaker at low sampling rates & N \\ \hline
+\cite{hu2024} & Type: real, open-source ITS-band set (Girmay et al.; same set as \cite{peng2024}), USRP X310\newline Size: 7,500 per class (6 classes)\newline Access: public\newline Split: 50/30/20
+  & 5.9 GHz & NR
+  & Good accuracy mainly at high SNR; one dataset only & N \\ \hline
+\cite{cheraghinia2025} & Type: real measured\newline Size: NR\newline Access: public (short-range sets)\newline Split: train / validation / test
+  & 482 MHz--6.5 GHz & N
+  & Not tested in a live communication system & Y \\ \hline
+\cite{kim2024} & Type: synthetic (AWGN) + real OTA\newline Size: 1,000 per case\newline Access: NR\newline Split: 800 train / 200 test per case
+  & 2.4 GHz (Wi-Fi 6), 2.6 GHz (5G) & NR
+  & Assumes detected signals; SISO, 20 MHz only & N \\ \hline
+\end{longtable*}
+
+\noindent\textit{NR = Not reported in the paper. Real-Time: Y = the paper reports
+real-time support; N = the paper states it is not supported or leaves it to
+future work. Relevant: Y = directly applicable to our system; N = related
+background only.}
+\endgroup
+\end{landscape}

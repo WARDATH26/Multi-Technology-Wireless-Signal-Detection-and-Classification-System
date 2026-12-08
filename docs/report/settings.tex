@@ -1,0 +1,181 @@
+% =====================================================================
+%  settings.tex  -  packages and formatting rules
+%  You normally do not need to edit this file.
+% =====================================================================
+
+% ---------- Page layout (A4, English-report margins) -----------------
+\usepackage[a4paper,
+            top=2.5cm, bottom=3cm,
+            left=3.5cm, right=2cm,
+            footskip=1cm,          % page number ~2 cm above the bottom edge
+            headheight=15pt]{geometry}
+
+% ---------- Language and fonts (English + Arabic) --------------------
+\usepackage{iftex}
+\usepackage{fontspec}
+\ifLuaTeX
+  \usepackage[bidi=basic]{babel}     % recommended engine: LuaLaTeX
+\else
+  \usepackage[bidi=default]{babel}   % also works with XeLaTeX
+\fi
+\babelprovide[main,import]{english}
+\babelprovide[import]{arabic}
+% Times-style Latin font (TeX Gyre Termes is a free Times New Roman clone).
+% If "Times New Roman" is installed on your machine you can use it instead.
+\babelfont{rm}{TeX Gyre Termes}
+% Arabic font: Amiri (available on Overleaf). Falls back to FreeSerif if missing.
+\IfFontExistsTF{Amiri}
+  {\babelfont[arabic]{rm}[Renderer=HarfBuzz]{Amiri}}
+  {\babelfont[arabic]{rm}[Renderer=HarfBuzz]{FreeSerif}}
+
+% ---------- Line spacing ---------------------------------------------
+\usepackage{setspace}
+\onehalfspacing                       % 1.5 line spacing for the body text
+
+% ---------- Math -----------------------------------------------------
+\usepackage{amsmath,amssymb}
+\numberwithin{equation}{chapter}      % (3.1), (3.2), ...
+
+% ---------- Figures and tables ---------------------------------------
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{colortbl}               % shaded table headers
+\usepackage{pdflscape}              % landscape pages for wide tables
+\renewcommand{\arraystretch}{1.25}
+
+% ---------- Captions: 11 pt, "Fig. 3.5:" and "Table 2.7:" -----------
+\usepackage{caption}
+\DeclareCaptionFont{eleven}{\fontsize{11}{13}\selectfont}
+\captionsetup{font=eleven, labelfont=bf, labelsep=colon,
+              justification=centering, singlelinecheck=false}
+\captionsetup[figure]{name=Fig., position=below, skip=6pt}
+\captionsetup[table]{name=Table, position=above, skip=6pt}
+% Table/figure numbering by chapter: 2.1, 2.2, ...
+% (The faculty rules also allow the hyphen form 2-7; to use it, uncomment:)
+% \renewcommand{\thefigure}{\thechapter-\arabic{figure}}
+% \renewcommand{\thetable}{\thechapter-\arabic{table}}
+% \renewcommand{\theequation}{\thechapter-\arabic{equation}}
+
+% ---------- Lists ----------------------------------------------------
+\usepackage{enumitem}
+\setlist{itemsep=2pt, topsep=4pt}
+
+% ---------- Code listings (for program excerpts in appendices) ------
+\usepackage{xcolor}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\footnotesize\singlespacing,
+        breaklines=true, frame=single, numbers=left,
+        numberstyle=\tiny, tabsize=4, xleftmargin=2em, framexleftmargin=1.5em, columns=fullflexible,
+        keywordstyle=\bfseries\color{blue!60!black},
+        commentstyle=\itshape\color{gray}}
+
+% ---------- Units ----------------------------------------------------
+\usepackage{siunitx}
+
+% ---------- Headings: "Chapter 1" + centred title with a rule -------
+\usepackage{titlesec}
+\titleformat{\chapter}[display]
+  {\bfseries}
+  {\raggedright\fontsize{20}{24}\selectfont\chaptertitlename\ \thechapter}
+  {6pt}
+  {\centering\fontsize{22}{26}\selectfont}
+  [\vspace{2pt}\titlerule]
+\titleformat{name=\chapter,numberless}[block]
+  {\bfseries\centering\fontsize{22}{26}\selectfont}
+  {}{0pt}{}
+  [\vspace{2pt}\titlerule]
+\titlespacing*{\chapter}{0pt}{0pt}{18pt}
+\titleformat{\section}{\bfseries\fontsize{14}{17}\selectfont}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\bfseries\fontsize{12}{15}\selectfont}{\thesubsection}{0.8em}{}
+\titleformat{\subsubsection}{\bfseries\itshape\normalsize}{\thesubsubsection}{0.8em}{}
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+\titlespacing*{\subsubsection}{0pt}{8pt}{4pt}
+% The rules allow at most three levels (e.g. 2.3.5)
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+
+% ---------- Page style: number centred at the bottom ----------------
+\usepackage{fancyhdr}
+\newif\ifShowHeader
+\ShowHeaderfalse          % set to \ShowHeadertrue for a running header
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\thepage}%
+  \renewcommand{\headrulewidth}{0pt}}
+\fancypagestyle{body}{%
+  \fancyhf{}%
+  \ifShowHeader
+    \fancyhead[R]{\small\itshape\ShortTitle}%
+    \renewcommand{\headrulewidth}{0.4pt}%
+  \else
+    \renewcommand{\headrulewidth}{0pt}%
+  \fi
+  \fancyfoot[C]{\thepage}}
+\pagestyle{plain}
+
+% ---------- Table of contents / lists --------------------------------
+\usepackage[titles]{tocloft}
+\usepackage[nottoc,notindex]{tocbibind}   % adds LoF, LoT, References to ToC
+\renewcommand{\contentsname}{Table of Contents}
+\renewcommand{\listfigurename}{List of Figures}
+\renewcommand{\listtablename}{List of Tables}
+\addto\captionsenglish{%
+  \renewcommand{\contentsname}{Table of Contents}%
+  \renewcommand{\listfigurename}{List of Figures}%
+  \renewcommand{\listtablename}{List of Tables}%
+  \renewcommand{\bibname}{References}}
+% "Chapter 1  Introduction ........ 1"
+\renewcommand{\cftchappresnum}{Chapter }
+\setlength{\cftchapnumwidth}{5.5em}
+\renewcommand{\cftchapleader}{\bfseries\cftdotfill{\cftdotsep}}
+\setlength{\cftbeforechapskip}{6pt}
+% "Fig. 2.1: Caption ........ 4"
+\renewcommand{\cftfigpresnum}{Fig. }
+\renewcommand{\cftfigaftersnum}{:}
+\setlength{\cftfignumwidth}{4.5em}
+\setlength{\cftfigindent}{0pt}
+\renewcommand{\cfttabpresnum}{Table }
+\renewcommand{\cfttabaftersnum}{:}
+\setlength{\cfttabnumwidth}{5em}
+\setlength{\cfttabindent}{0pt}
+
+% ---------- References: single-spaced entries ------------------------
+\usepackage{etoolbox}
+\AtBeginEnvironment{thebibliography}{\singlespacing\setlength{\itemsep}{6pt}}
+\usepackage{url}
+\urlstyle{same}
+
+% ---------- Abbreviations / notations list ---------------------------
+% Usage:  \begin{abbreviations} \abbr{AI}{Artificial Intelligence} ... \end{abbreviations}
+\newenvironment{abbreviations}
+  {\begin{longtable}{@{}p{3.2cm}p{\dimexpr\textwidth-3.2cm-2\tabcolsep}@{}}}
+  {\end{longtable}}
+\newcommand{\abbr}[2]{#1 & #2 \\}
+
+% ---------- Appendices: pages numbered A1, A2, ... -------------------
+% Use \startappendices once, then \appendixchapter{Title} for each appendix.
+\newcommand{\startappendices}{%
+  \appendix
+  \addtocontents{toc}{\protect\renewcommand{\protect\cftchappresnum}{Appendix }}%
+  \addtocontents{toc}{\protect\setlength{\protect\cftchapnumwidth}{6.5em}}%
+  \renewcommand{\thepage}{\thechapter\arabic{page}}}
+\newcommand{\appendixchapter}[1]{%
+  \clearpage\setcounter{page}{1}\chapter{#1}}
+
+% ---------- Hyperlinks (load last) -----------------------------------
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink,capitalise]{cleveref}
+\crefname{figure}{Fig.}{Figs.}
+\Crefname{figure}{Fig.}{Figs.}
+\crefname{table}{Table}{Tables}
+\crefname{equation}{Eq.}{Eqs.}
+\creflabelformat{equation}{(#2#1#3)}
+\crefname{chapter}{Chapter}{Chapters}
+\crefname{appendix}{Appendix}{Appendices}

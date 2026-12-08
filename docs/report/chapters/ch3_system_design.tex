@@ -1,0 +1,39 @@
+% ======================= CHAPTER 3 ===================================
+\chapter{System Design}
+\label{ch:design}
+
+\section{System Requirements}
+List functional and non-functional requirements.
+
+\section{System Architecture}
+Describe the architecture. Equations are numbered by chapter, for example
+the free-space path loss in \cref{eq:fspl}:
+\begin{equation}
+  \mathrm{FSPL}\,(\text{dB}) = 20\log_{10}(d) + 20\log_{10}(f) + 20\log_{10}\!\left(\frac{4\pi}{c}\right)
+  \label{eq:fspl}
+\end{equation}
+where $d$ is the distance in metres, $f$ is the frequency in hertz and
+$c$ is the speed of light.
+
+\section{Component Selection}
+Long tables that run over a page should use \texttt{longtable}; the caption
+is repeated with the word ``continued'' on the next page, as required by the
+faculty rules (see \cref{tab:components}).
+
+\begin{longtable}{@{}p{4cm}p{4.5cm}p{4.5cm}@{}}
+  \caption{Main hardware components.}\label{tab:components}\\
+  \toprule
+  \textbf{Component} & \textbf{Function} & \textbf{Notes}\\
+  \midrule
+  \endfirsthead
+  \caption[]{Main hardware components (continued).}\\
+  \toprule
+  \textbf{Component} & \textbf{Function} & \textbf{Notes}\\
+  \midrule
+  \endhead
+  \bottomrule
+  \endlastfoot
+  Component 1 & Function & Notes \\
+  Component 2 & Function & Notes \\
+  Component 3 & Function & Notes \\
+\end{longtable}

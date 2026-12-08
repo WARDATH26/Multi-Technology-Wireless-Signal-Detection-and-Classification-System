@@ -1,0 +1,73 @@
+% =====================================================================
+%  Birzeit University - Faculty of Engineering and Technology
+%  Department of Electrical and Computer Engineering
+%  Graduation Project Report - LaTeX Template
+%
+%  COMPILER: LuaLaTeX  (Overleaf: Menu -> Compiler -> LuaLaTeX)
+%  Bibliography: BibTeX (references.bib)
+%
+%  Follows the faculty "Graduation Project Writing Rules" and the
+%  department Word template:
+%   - A4, Times-style 12 pt body, 11 pt captions, 1.5 line spacing
+%   - Margins (English report): top 2.5, bottom 3, left 3.5, right 2 cm
+%   - Page number centred at the bottom, about 2 cm from the edge
+%   - Roman page numbers (i, ii, ...) for the front matter,
+%     Arabic (1, 2, ...) for the chapters, A1, A2, ... in appendices
+%   - Fig. 3.5 / Table 2.7 / Eq. (3.1) numbered by chapter
+%   - Body must not exceed 50 pages; appendices not more than 10
+% =====================================================================
+\documentclass[12pt,a4paper,oneside,openany]{report}
+
+\input{settings}   % all packages and formatting live in settings.tex
+
+% ---------------------------------------------------------------------
+%  PROJECT INFORMATION  (edit these)
+% ---------------------------------------------------------------------
+\newcommand{\ProjectTitle}{Multi-Technology Wireless Signal Detection and Classification System}
+\newcommand{\ProjectTitleAr}{نظام كشف وتصنيف الإشارات اللاسلكية متعددة التقنيات}
+\newcommand{\ShortTitle}{Wireless Signal Detection and Classification}   % appears in the page header
+\newcommand{\StudentA}{Rua Srour}  \newcommand{\IDA}{1221727}
+\newcommand{\StudentB}{Warda Bairat}  \newcommand{\IDB}{1221248}
+\newcommand{\StudentC}{Elissar Kharoub}  \newcommand{\IDC}{1220433}
+\newcommand{\Supervisor}{Dr. Ibrahim Nemer}
+\newcommand{\Degree}{Computer Engineering}
+\newcommand{\SubmissionDate}{June 2027}
+% ---------------------------------------------------------------------
+
+\begin{document}
+
+% ======================= FRONT MATTER ================================
+\pagenumbering{roman}
+\input{frontmatter/titlepage}        % i   (number not printed)
+\input{frontmatter/abstract}         % ii  English abstract (one page)
+\input{frontmatter/abstract_ar}      % iii Arabic abstract  (one page)
+\input{frontmatter/acknowledgement}  % optional - comment out if not needed
+
+\tableofcontents
+\input{frontmatter/abbreviations}
+\listoffigures
+\listoftables
+% \input{frontmatter/notations}      % optional list of symbols
+
+% ======================= MAIN BODY ===================================
+\cleardoublepage
+\pagenumbering{arabic}
+\pagestyle{body}
+
+\input{chapters/ch1_introduction}
+\input{chapters/ch2_literature_review}
+\input{chapters/ch3_system_design}
+\input{chapters/ch4_implementation}
+\input{chapters/ch5_results}
+\input{chapters/ch6_conclusion}
+
+% ======================= REFERENCES ==================================
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+% ======================= APPENDICES ==================================
+\startappendices
+\input{appendices/appendixA}
+\input{appendices/appendixB}
+
+\end{document}
