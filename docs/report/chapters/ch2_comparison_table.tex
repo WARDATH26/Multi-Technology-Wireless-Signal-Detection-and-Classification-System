@@ -113,3 +113,41 @@ uses no training dataset). Relevant: Y = directly applicable to our system;
 N = related background only.}
 \endgroup
 \end{landscape}
+% ==================== 2.3 Summary ====================
+
+\section{Summary}
+\label{sec:literature_summary}
+
+Based on Table~\ref{tab:comparison}, the reviewed studies mainly 
+follow two approaches. The first focuses on spectrum monitoring 
+using SDR devices without automatically identifying the signal 
+type. The second uses AI-based methods for signal detection and 
+classification, with most of these methods relying on deep 
+learning. Some studies depend on synthetic or simulated training 
+data, while others show lower performance on real signals or 
+have not been tested in a live system. Other limitations include 
+low-SNR sensitivity, high computational requirements, and limited 
+support for different frequency bands and wireless technologies. 
+Although some studies combine signal detection and classification, 
+the integration of different types of sensing devices with 
+complementary functions into a single system was not addressed 
+in the reviewed studies.
+
+Our project aims to address these limitations by combining 
+different sensing devices in one system. The ESP32-C5 scans 
+for Wi-Fi and BLE signals, while the PlutoSDR scans cellular 
+bands and other RF activity within its operating frequency 
+range. A Raspberry Pi 4 coordinates the devices, schedules 
+periodic scans, and collects their data. The collected data 
+is then sent to a laptop for signal processing, classification, 
+and integration of the results into a unified output.
+
+Detection and classification are treated as separate tasks 
+so that detected signals that cannot be classified are still 
+reported as unknown signals. For RF signal classification, 
+we aim to use traditional machine learning methods rather 
+than deep learning to reduce computational requirements and 
+dependence on large training datasets. The system will be 
+tested using real wireless signals collected from different 
+locations to evaluate its detection and classification 
+performance under different environmental conditions.
